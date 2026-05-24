@@ -6,8 +6,8 @@
 - [ ] 实现 `getAIHint` – 唯一数检测
 - [ ] 实现 `getAIHint` – 唯余法检测（可选）
 - [ ] 实现 `formatHintMessage` – 生成自然语言
-- [ ] 实现 `solveStepByStep` – 回溯求解器 + 步进控制
-- [ ] 添加“停止求解”按钮
+- [x] 实现 `solveStepByStep` – 回溯求解器 + 步进控制
+- [x] 添加“停止求解”按钮
 - [ ] 验收测试 + 修复边界情况
 - [ ] 整理 `coding-agent-sessions` 目录
 - [ ] 撰写 `AGENTIC.md`

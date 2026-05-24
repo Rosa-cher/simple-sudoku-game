@@ -1,0 +1,152 @@
+/* AI 控制按钮 */
+.ai-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.75rem;
+}
+
+.btn-ai {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #fff;
+  background-color: #2979fa;
+  border: none;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.btn-ai:hover {
+  background-color: #1c6fe0;
+}
+
+.btn-ai:active {
+  opacity: 0.85;
+}
+
+.btn-ai:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-ai-stop {
+  background-color: #dc2626;
+}
+
+.btn-ai-stop:hover:not(:disabled) {
+  background-color: #b91c1c;
+}
+
+/* 求解中高亮 */
+.ai-solve-highlight {
+  outline: 3px solid #2979fa;
+  outline-offset: -2px;
+  background-color: rgba(41, 121, 250, 0.2) !important;
+}
+
+/* 求解中禁用数字输入 */
+body.ai-solving .num-btn,
+body.ai-solving .digit-btn,
+body.ai-solving [data-digit],
+body.ai-solving #number-pad button:not(#aiStopBtn) {
+  pointer-events: none;
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* AI 提示高亮格子 */
+.ai-hint-highlight {
+  outline: 3px solid #f59e0b;
+  outline-offset: -2px;
+  background-color: rgba(245, 158, 11, 0.2) !important;
+  animation: ai-hint-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes ai-hint-pulse {
+  0%, 100% { outline-color: #f59e0b; }
+  50% { outline-color: #fbbf24; }
+}
+
+/* AI 浮动消息框 */
+.ai-hint-panel {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 1000;
+  max-width: min(22rem, calc(100vw - 2rem));
+  padding: 0;
+  background: #fff;
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  border: 1px solid #e5e7eb;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(0.5rem);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+  pointer-events: none;
+}
+
+.ai-hint-panel--visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.ai-hint-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #e5e7eb;
+  background: #f8fafc;
+  border-radius: 0.5rem 0.5rem 0 0;
+}
+
+.ai-hint-panel__title {
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: #1e293b;
+}
+
+.ai-hint-panel__close {
+  border: none;
+  background: transparent;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  color: #64748b;
+  padding: 0 0.25rem;
+}
+
+.ai-hint-panel__close:hover {
+  color: #1e293b;
+}
+
+.ai-hint-panel__position {
+  margin: 0.75rem 1rem 0.25rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: #2979fa;
+}
+
+.ai-hint-panel__text {
+  margin: 0 1rem 1rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #334155;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 640px) {
+  .ai-hint-panel {
+    right: 0.5rem;
+    left: 0.5rem;
+    bottom: 0.5rem;
+    max-width: none;
+  }
+}
