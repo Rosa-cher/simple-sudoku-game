@@ -22,10 +22,18 @@
   }
 
   function getCurrentGrid() {
-    if (typeof game !== 'undefined' && typeof game.getGrid === 'function') {
-      return game.getGrid();
+    if (typeof game !== 'undefined') {
+      if (typeof game.getGrid === 'function') {
+        return game.getGrid();
+      }
+      if (typeof game.getSudoku === 'function') {
+        const sudoku = game.getSudoku();
+        if (sudoku && typeof sudoku.getGrid === 'function') {
+          return sudoku.getGrid();
+        }
+      }
     }
-    console.warn('[ui] game.getGrid() unavailable');
+    console.warn('[ui] game.getGrid() unavailable — 请确认已加载 js/game.js');
     return null;
   }
 
